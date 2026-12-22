@@ -1,11 +1,11 @@
 """--viz evaluation node: wheel-odometry and EKF error against ground truth, greyscale camera views.
 
 Errors are estimate minus truth, one std_msgs/Float64MultiArray per odometry message on
-ERROR_TOPICS, `data` in FIELDS order (also written into `layout.dim[0].label`). Poses are planar
+error_topics(), `data` in FIELDS order (also written into `layout.dim[0].label`). Poses are planar
 in the greenhouse frame (m, rad), velocities in the body frame (vx m/s, wz rad/s).
 Odometry frames start at the spawn pose: each source is aligned to the greenhouse frame once, by
 the truth pose at its first sample (initial-pose offset), so its error is the drift since then.
-Truth is /greenhouse/ground_truth (gz Pose_V, poses only), interpolated to each odometry stamp;
+Truth is <ns>/greenhouse/ground_truth (gz Pose_V, poses only), interpolated to each odometry stamp;
 truth velocity is the central difference of that interpolated pose over +-HALF_WINDOW_S.
 Each gimbal camera is also republished as mono8 on `<image>_mono`, subscribed to the colour
 stream only while the mono topic has a subscriber.
@@ -20,8 +20,6 @@ from pathlib import Path
 
 import numpy as np
 
-TRUTH_TOPIC = "/greenhouse/ground_truth"
-ERROR_TOPICS = {"ekf": "/greenhouse/eval/ekf_error", "wheel_odom": "/greenhouse/eval/wheel_odom_error"}
 MONO_SUFFIX = "_mono"
 FIELDS = ("error_x_m", "error_y_m", "error_planar_m", "error_yaw_rad", "error_vx_m_s", "error_wz_rad_s",
           "estimate_x_m", "estimate_y_m", "estimate_yaw_rad", "estimate_vx_m_s", "estimate_wz_rad_s",
@@ -40,7 +38,14 @@ def topics(namespace: str) -> dict[str, str]:
     """Input topics for a Clearpath namespace ('' = root), as launch/greenhouse.launch.py names them."""
     ns = f"/{namespace}" if namespace else ""
     return {"ekf": ns + "/platform/odom/filtered", "wheel_odom": ns + "/platform/odom",
-            "camera1": ns + "/greenhouse/camera1/image", "camera2": ns + "/greenhouse/camera2/image"}
+            "camera1": ns + "/greenhouse/camera1/image", "camera2": ns + "/greenhouse/camera2/image",
+            "truth": ns + "/greenhouse/ground_truth"}
+
+
+def error_topics(namespace: str) -> dict[str, str]:
+    """Published error topics, keyed like the odometry inputs in topics()."""
+    ns = f"/{namespace}" if namespace else ""
+    return {"ekf": ns + "/greenhouse/eval/ekf_error", "wheel_odom": ns + "/greenhouse/eval/wheel_odom_error"}
 
 
 def wrap(angle: float) -> float:
@@ -147,15 +152,15 @@ def main():
     from tf2_msgs.msg import TFMessage
 
     state = json.loads((Path(os.environ["GREENHOUSE_STATE"]) / "runtime.json").read_text())
-    names = topics(state["namespace"])
+    names, error_names = topics(state["namespace"]), error_topics(state["namespace"])
     rclpy.init(args=[])
     # Wall clock on purpose: every stamp comes from the messages (sim time), and a sim-time node
     # would process /clock at the physics step rate (measured: half a core).
     node = Node("greenhouse_eval")
     stamp = lambda s: s.sec + s.nanosec*1e-9
     samples: list[Sample] = []
-    evaluators = {key: Evaluator() for key in ERROR_TOPICS}
-    publishers = {key: node.create_publisher(Float64MultiArray, topic, 10) for key, topic in ERROR_TOPICS.items()}
+    evaluators = {key: Evaluator() for key in error_names}
+    publishers = {key: node.create_publisher(Float64MultiArray, topic, 10) for key, topic in error_names.items()}
     layout = MultiArrayDimension(label=",".join(FIELDS), size=len(FIELDS), stride=len(FIELDS))
 
     def truth(message):
@@ -184,8 +189,8 @@ def main():
                                  twist.linear.x, twist.angular.z)
         return update
 
-    node.create_subscription(TFMessage, TRUTH_TOPIC, truth, qos_profile_sensor_data)
-    for key in ERROR_TOPICS:
+    node.create_subscription(TFMessage, names["truth"], truth, qos_profile_sensor_data)
+    for key in error_names:
         node.create_subscription(Odometry, names[key], odometry(key), qos_profile_sensor_data)
 
     cameras = {camera: [names[camera], node.create_publisher(Image, names[camera] + MONO_SUFFIX, 10), None]

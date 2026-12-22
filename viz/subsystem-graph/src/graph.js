@@ -1,9 +1,15 @@
 // Pure helpers for the panel: subsystem view of the graph message, ELK input, message rates.
 
-export const GRAPH_TOPIC = "/greenhouse/viz/graph";
+// tools/ros_graph.py publishes on <robot namespace>/greenhouse/viz/graph.
+export const GRAPH_SUFFIX = "/greenhouse/viz/graph";
+
+// The graph topic among the advertised ones ({name} objects), or undefined.
+export function findGraphTopic(topics) {
+  return topics?.find((t) => t.name.endsWith(GRAPH_SUFFIX))?.name;
+}
 export const RATE_WINDOW_S = 3;
 
-// "/j100_0000/platform/cmd_vel" -> "~/platform/cmd_vel"; names outside the namespace stay as they are.
+// "/j100_0924_sim/platform/cmd_vel" -> "~/platform/cmd_vel"; names outside the namespace stay as they are.
 export function shortName(name, namespace) {
   const prefix = namespace ? `/${namespace}/` : "";
   return prefix && name.startsWith(prefix) ? `~/${name.slice(prefix.length)}` : name;

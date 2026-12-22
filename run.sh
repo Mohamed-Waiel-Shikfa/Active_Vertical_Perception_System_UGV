@@ -48,7 +48,7 @@ How it is displayed
   --rviz                 Also open RViz next to Gazebo.
   --viz                  Visualisation hub: start foxglove_bridge on ws://127.0.0.1:8767 (this
                          computer only) plus odometry-error, greyscale camera and ROS graph
-                         topics. Open it in Lichtblick and import config/foxglove-layout.json;
+                         topics. Open it in Lichtblick and import config/lichtblick-sim.json;
                          its "System graph" tab needs bash viz/subsystem-graph/install.sh once.
                          Headless or with the window; one --viz simulation at a time.
 

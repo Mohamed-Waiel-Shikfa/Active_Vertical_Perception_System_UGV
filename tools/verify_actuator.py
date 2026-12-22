@@ -46,7 +46,7 @@ def main():
     node.create_subscription(String, prefix + "/lift/state", state_update, 10)
     # Camera 1 (left gimbal) rides on the carriage; its image must change with carriage height.
     node.create_subscription(Image, prefix + "/camera1/image", camera_update, qos_profile_sensor_data)
-    node.create_subscription(TFMessage, "/greenhouse/ground_truth", pose_update, qos_profile_sensor_data)
+    node.create_subscription(TFMessage, prefix + "/ground_truth", pose_update, qos_profile_sensor_data)
     deadline = time.monotonic() + args.timeout
     def wait(predicate, message):
         while time.monotonic() < deadline:

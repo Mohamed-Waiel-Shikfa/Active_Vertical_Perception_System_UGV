@@ -1,0 +1,1224 @@
+{
+ "configById": {
+  "3D!robot": {
+   "lichtblickPanelTitle": "Robot, TF, lidar",
+   "followTf": "base_link",
+   "followMode": "follow-position",
+   "scene": {
+    "transforms": {
+     "showLabel": false,
+     "axisScale": 0.5
+    },
+    "meshUpAxis": "z_up"
+   },
+   "cameraState": {
+    "distance": 5,
+    "perspective": true,
+    "phi": 55,
+    "thetaOffset": 140,
+    "targetOffset": [
+     0,
+     0,
+     0.4
+    ],
+    "target": [
+     0,
+     0,
+     0
+    ],
+    "targetOrientation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "fovy": 45,
+    "near": 0.01,
+    "far": 5000
+   },
+   "topics": {
+    "/j100_0924_sim/tf": {
+     "visible": true
+    },
+    "/j100_0924_sim/tf_static": {
+     "visible": true
+    },
+    "/j100_0924_sim/sensors/lidar2d_0/scan": {
+     "visible": true,
+     "pointSize": 3,
+     "colorMode": "colormap",
+     "colorField": "range"
+    },
+    "/j100_0924_sim/sensors/lidar3d_0/points": {
+     "visible": true,
+     "pointSize": 2,
+     "colorMode": "colormap",
+     "colorField": "z",
+     "colorMap": "turbo"
+    },
+    "/j100_0924_sim/sensors/camera_0/points": {
+     "visible": false,
+     "pointSize": 2,
+     "colorMode": "rgb",
+     "colorField": "rgb"
+    }
+   },
+   "layers": {
+    "grid": {
+     "layerId": "foxglove.Grid",
+     "visible": true,
+     "label": "Grid",
+     "frameId": "odom",
+     "size": 30,
+     "divisions": 30,
+     "lineWidth": 1,
+     "color": "#248eff40",
+     "order": 1
+    },
+    "robot": {
+     "layerId": "foxglove.Urdf",
+     "visible": true,
+     "label": "Robot model",
+     "order": 2,
+     "sourceType": "topic",
+     "topic": "/j100_0924_sim/robot_description",
+     "url": "",
+     "filePath": "",
+     "parameter": "",
+     "framePrefix": "",
+     "displayMode": "auto",
+     "fallbackColor": "#ffffff"
+    }
+   },
+   "transforms": {
+    "frame:base_link": {
+     "visible": true
+    },
+    "frame:lidar2d_0_laser": {
+     "visible": true
+    },
+    "frame:lidar3d_0_laser_link": {
+     "visible": true
+    },
+    "frame:camera_0_link": {
+     "visible": true
+    },
+    "frame:imu_0_link": {
+     "visible": true
+    },
+    "frame:fpb30_carriage": {
+     "visible": true
+    },
+    "frame:camera1_link": {
+     "visible": true
+    },
+    "frame:camera2_link": {
+     "visible": true
+    },
+    "frame:odom": {
+     "visible": false
+    },
+    "frame:map": {
+     "visible": false
+    },
+    "frame:greenhouse": {
+     "visible": false
+    },
+    "frame:chassis_link": {
+     "visible": false
+    },
+    "frame:default_mount": {
+     "visible": false
+    },
+    "frame:front_0_mount": {
+     "visible": false
+    },
+    "frame:rear_0_mount": {
+     "visible": false
+    },
+    "frame:front_fender_link": {
+     "visible": false
+    },
+    "frame:rear_fender_link": {
+     "visible": false
+    },
+    "frame:gps_0_link": {
+     "visible": false
+    },
+    "frame:lidar2d_0_link": {
+     "visible": false
+    },
+    "frame:lidar3d_0_base_link": {
+     "visible": false
+    },
+    "frame:camera1_optical": {
+     "visible": false
+    },
+    "frame:camera2_optical": {
+     "visible": false
+    },
+    "frame:fpb30_motor": {
+     "visible": false
+    },
+    "frame:fpb30_mount": {
+     "visible": false
+    },
+    "frame:fpb30_mount_upright": {
+     "visible": false
+    },
+    "frame:fpb30_rail": {
+     "visible": false
+    },
+    "frame:fpb30_top_cap": {
+     "visible": false
+    },
+    "frame:gimbal_crossbar": {
+     "visible": false
+    },
+    "frame:gimbal1_base": {
+     "visible": false
+    },
+    "frame:gimbal1_roll_link": {
+     "visible": false
+    },
+    "frame:gimbal1_yaw_link": {
+     "visible": false
+    },
+    "frame:gimbal2_base": {
+     "visible": false
+    },
+    "frame:gimbal2_roll_link": {
+     "visible": false
+    },
+    "frame:gimbal2_yaw_link": {
+     "visible": false
+    },
+    "frame:front_left_wheel_link": {
+     "visible": false
+    },
+    "frame:front_right_wheel_link": {
+     "visible": false
+    },
+    "frame:rear_left_wheel_link": {
+     "visible": false
+    },
+    "frame:rear_right_wheel_link": {
+     "visible": false
+    },
+    "frame:j100_0924_sim/nav_odom": {
+     "visible": false
+    },
+    "frame:j100_0924_sim/nav_base": {
+     "visible": false
+    }
+   },
+   "publish": {
+    "type": "point"
+   },
+   "imageMode": {}
+  },
+  "Image!cam1": {
+   "lichtblickPanelTitle": "Gimbal camera 1 (left)",
+   "imageMode": {
+    "imageTopic": "/j100_0924_sim/greenhouse/camera1/image"
+   }
+  },
+  "Image!cam1mono": {
+   "lichtblickPanelTitle": "Gimbal camera 1 mono",
+   "imageMode": {
+    "imageTopic": "/j100_0924_sim/greenhouse/camera1/image_mono"
+   }
+  },
+  "Image!cam2": {
+   "lichtblickPanelTitle": "Gimbal camera 2 (right)",
+   "imageMode": {
+    "imageTopic": "/j100_0924_sim/greenhouse/camera2/image"
+   }
+  },
+  "Image!cam2mono": {
+   "lichtblickPanelTitle": "Gimbal camera 2 mono",
+   "imageMode": {
+    "imageTopic": "/j100_0924_sim/greenhouse/camera2/image_mono"
+   }
+  },
+  "Image!rgb": {
+   "lichtblickPanelTitle": "RealSense colour (compressed)",
+   "imageMode": {
+    "imageTopic": "/j100_0924_sim/sensors/camera_0/color/compressed"
+   }
+  },
+  "Image!depth": {
+   "lichtblickPanelTitle": "RealSense depth",
+   "imageMode": {
+    "imageTopic": "/j100_0924_sim/sensors/camera_0/depth/image",
+    "colorMode": "colormap",
+    "colorMap": "turbo",
+    "minValue": 0,
+    "maxValue": 4000
+   }
+  },
+  "Plot!acc": {
+   "lichtblickPanelTitle": "IMU linear acceleration",
+   "yAxisLabel": "m/s²",
+   "paths": [
+    {
+     "value": "/j100_0924_sim/sensors/imu_0/data.linear_acceleration.x",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "x",
+     "color": "#e5484d"
+    },
+    {
+     "value": "/j100_0924_sim/sensors/imu_0/data.linear_acceleration.y",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "y",
+     "color": "#30a46c"
+    },
+    {
+     "value": "/j100_0924_sim/sensors/imu_0/data.linear_acceleration.z",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "z",
+     "color": "#0091ff"
+    }
+   ],
+   "showXAxisLabels": true,
+   "showYAxisLabels": true,
+   "showLegend": true,
+   "legendDisplay": "floating",
+   "showPlotValuesInLegend": true,
+   "isSynced": true,
+   "xAxisVal": "timestamp",
+   "followingViewWidth": 60,
+   "sidebarDimension": 240
+  },
+  "Plot!gyro": {
+   "lichtblickPanelTitle": "IMU angular velocity",
+   "yAxisLabel": "rad/s",
+   "paths": [
+    {
+     "value": "/j100_0924_sim/sensors/imu_0/data.angular_velocity.x",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "x",
+     "color": "#e5484d"
+    },
+    {
+     "value": "/j100_0924_sim/sensors/imu_0/data.angular_velocity.y",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "y",
+     "color": "#30a46c"
+    },
+    {
+     "value": "/j100_0924_sim/sensors/imu_0/data.angular_velocity.z",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "z",
+     "color": "#0091ff"
+    }
+   ],
+   "showXAxisLabels": true,
+   "showYAxisLabels": true,
+   "showLegend": true,
+   "legendDisplay": "floating",
+   "showPlotValuesInLegend": true,
+   "isSynced": true,
+   "xAxisVal": "timestamp",
+   "followingViewWidth": 60,
+   "sidebarDimension": 240
+  },
+  "Plot!vel": {
+   "lichtblickPanelTitle": "Velocity: wheel odom vs EKF",
+   "yAxisLabel": "m/s, rad/s",
+   "paths": [
+    {
+     "value": "/j100_0924_sim/platform/odom.twist.twist.linear.x",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "wheel vx",
+     "color": "#f5a524"
+    },
+    {
+     "value": "/j100_0924_sim/platform/odom/filtered.twist.twist.linear.x",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "EKF vx",
+     "color": "#0091ff"
+    },
+    {
+     "value": "/j100_0924_sim/platform/odom.twist.twist.angular.z",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "wheel wz",
+     "color": "#f76b15"
+    },
+    {
+     "value": "/j100_0924_sim/platform/odom/filtered.twist.twist.angular.z",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "EKF wz",
+     "color": "#8e4ec6"
+    }
+   ],
+   "showXAxisLabels": true,
+   "showYAxisLabels": true,
+   "showLegend": true,
+   "legendDisplay": "floating",
+   "showPlotValuesInLegend": true,
+   "isSynced": true,
+   "xAxisVal": "timestamp",
+   "followingViewWidth": 60,
+   "sidebarDimension": 240
+  },
+  "Plot!pos": {
+   "lichtblickPanelTitle": "EKF position (odom frame)",
+   "yAxisLabel": "m",
+   "paths": [
+    {
+     "value": "/j100_0924_sim/platform/odom/filtered.pose.pose.position.x",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "x",
+     "color": "#e5484d"
+    },
+    {
+     "value": "/j100_0924_sim/platform/odom/filtered.pose.pose.position.y",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "y",
+     "color": "#30a46c"
+    }
+   ],
+   "showXAxisLabels": true,
+   "showYAxisLabels": true,
+   "showLegend": true,
+   "legendDisplay": "floating",
+   "showPlotValuesInLegend": true,
+   "isSynced": true,
+   "xAxisVal": "timestamp",
+   "followingViewWidth": 60,
+   "sidebarDimension": 240
+  },
+  "Plot!x": {
+   "lichtblickPanelTitle": "x (greenhouse frame)",
+   "yAxisLabel": "m",
+   "paths": [
+    {
+     "value": "/j100_0924_sim/greenhouse/eval/wheel_odom_error.data[6]",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "wheel odom",
+     "color": "#f5a524"
+    },
+    {
+     "value": "/j100_0924_sim/greenhouse/eval/ekf_error.data[6]",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "EKF",
+     "color": "#0091ff"
+    },
+    {
+     "value": "/j100_0924_sim/greenhouse/eval/ekf_error.data[11]",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "truth",
+     "color": "#a1a1aa"
+    }
+   ],
+   "showXAxisLabels": true,
+   "showYAxisLabels": true,
+   "showLegend": true,
+   "legendDisplay": "floating",
+   "showPlotValuesInLegend": true,
+   "isSynced": true,
+   "xAxisVal": "timestamp",
+   "followingViewWidth": 60,
+   "sidebarDimension": 240
+  },
+  "Plot!y": {
+   "lichtblickPanelTitle": "y (greenhouse frame)",
+   "yAxisLabel": "m",
+   "paths": [
+    {
+     "value": "/j100_0924_sim/greenhouse/eval/wheel_odom_error.data[7]",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "wheel odom",
+     "color": "#f5a524"
+    },
+    {
+     "value": "/j100_0924_sim/greenhouse/eval/ekf_error.data[7]",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "EKF",
+     "color": "#0091ff"
+    },
+    {
+     "value": "/j100_0924_sim/greenhouse/eval/ekf_error.data[12]",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "truth",
+     "color": "#a1a1aa"
+    }
+   ],
+   "showXAxisLabels": true,
+   "showYAxisLabels": true,
+   "showLegend": true,
+   "legendDisplay": "floating",
+   "showPlotValuesInLegend": true,
+   "isSynced": true,
+   "xAxisVal": "timestamp",
+   "followingViewWidth": 60,
+   "sidebarDimension": 240
+  },
+  "Plot!yaw": {
+   "lichtblickPanelTitle": "yaw",
+   "yAxisLabel": "rad",
+   "paths": [
+    {
+     "value": "/j100_0924_sim/greenhouse/eval/wheel_odom_error.data[8]",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "wheel odom",
+     "color": "#f5a524"
+    },
+    {
+     "value": "/j100_0924_sim/greenhouse/eval/ekf_error.data[8]",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "EKF",
+     "color": "#0091ff"
+    },
+    {
+     "value": "/j100_0924_sim/greenhouse/eval/ekf_error.data[13]",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "truth",
+     "color": "#a1a1aa"
+    }
+   ],
+   "showXAxisLabels": true,
+   "showYAxisLabels": true,
+   "showLegend": true,
+   "legendDisplay": "floating",
+   "showPlotValuesInLegend": true,
+   "isSynced": true,
+   "xAxisVal": "timestamp",
+   "followingViewWidth": 60,
+   "sidebarDimension": 240
+  },
+  "Plot!vx": {
+   "lichtblickPanelTitle": "vx (body)",
+   "yAxisLabel": "m/s",
+   "paths": [
+    {
+     "value": "/j100_0924_sim/greenhouse/eval/wheel_odom_error.data[9]",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "wheel odom",
+     "color": "#f5a524"
+    },
+    {
+     "value": "/j100_0924_sim/greenhouse/eval/ekf_error.data[9]",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "EKF",
+     "color": "#0091ff"
+    },
+    {
+     "value": "/j100_0924_sim/greenhouse/eval/ekf_error.data[14]",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "truth",
+     "color": "#a1a1aa"
+    }
+   ],
+   "showXAxisLabels": true,
+   "showYAxisLabels": true,
+   "showLegend": true,
+   "legendDisplay": "floating",
+   "showPlotValuesInLegend": true,
+   "isSynced": true,
+   "xAxisVal": "timestamp",
+   "followingViewWidth": 60,
+   "sidebarDimension": 240
+  },
+  "Plot!wz": {
+   "lichtblickPanelTitle": "wz (body)",
+   "yAxisLabel": "rad/s",
+   "paths": [
+    {
+     "value": "/j100_0924_sim/greenhouse/eval/wheel_odom_error.data[10]",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "wheel odom",
+     "color": "#f5a524"
+    },
+    {
+     "value": "/j100_0924_sim/greenhouse/eval/ekf_error.data[10]",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "EKF",
+     "color": "#0091ff"
+    },
+    {
+     "value": "/j100_0924_sim/greenhouse/eval/ekf_error.data[15]",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "truth",
+     "color": "#a1a1aa"
+    }
+   ],
+   "showXAxisLabels": true,
+   "showYAxisLabels": true,
+   "showLegend": true,
+   "legendDisplay": "floating",
+   "showPlotValuesInLegend": true,
+   "isSynced": true,
+   "xAxisVal": "timestamp",
+   "followingViewWidth": 60,
+   "sidebarDimension": 240
+  },
+  "Plot!eplanar": {
+   "lichtblickPanelTitle": "Planar position error",
+   "yAxisLabel": "m",
+   "paths": [
+    {
+     "value": "/j100_0924_sim/greenhouse/eval/wheel_odom_error.data[2]",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "wheel odom - truth",
+     "color": "#f5a524"
+    },
+    {
+     "value": "/j100_0924_sim/greenhouse/eval/ekf_error.data[2]",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "EKF - truth",
+     "color": "#0091ff"
+    }
+   ],
+   "showXAxisLabels": true,
+   "showYAxisLabels": true,
+   "showLegend": true,
+   "legendDisplay": "floating",
+   "showPlotValuesInLegend": true,
+   "isSynced": true,
+   "xAxisVal": "timestamp",
+   "followingViewWidth": 60,
+   "sidebarDimension": 240
+  },
+  "Plot!ex": {
+   "lichtblickPanelTitle": "x error",
+   "yAxisLabel": "m",
+   "paths": [
+    {
+     "value": "/j100_0924_sim/greenhouse/eval/wheel_odom_error.data[0]",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "wheel odom - truth",
+     "color": "#f5a524"
+    },
+    {
+     "value": "/j100_0924_sim/greenhouse/eval/ekf_error.data[0]",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "EKF - truth",
+     "color": "#0091ff"
+    }
+   ],
+   "showXAxisLabels": true,
+   "showYAxisLabels": true,
+   "showLegend": true,
+   "legendDisplay": "floating",
+   "showPlotValuesInLegend": true,
+   "isSynced": true,
+   "xAxisVal": "timestamp",
+   "followingViewWidth": 60,
+   "sidebarDimension": 240
+  },
+  "Plot!ey": {
+   "lichtblickPanelTitle": "y error",
+   "yAxisLabel": "m",
+   "paths": [
+    {
+     "value": "/j100_0924_sim/greenhouse/eval/wheel_odom_error.data[1]",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "wheel odom - truth",
+     "color": "#f5a524"
+    },
+    {
+     "value": "/j100_0924_sim/greenhouse/eval/ekf_error.data[1]",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "EKF - truth",
+     "color": "#0091ff"
+    }
+   ],
+   "showXAxisLabels": true,
+   "showYAxisLabels": true,
+   "showLegend": true,
+   "legendDisplay": "floating",
+   "showPlotValuesInLegend": true,
+   "isSynced": true,
+   "xAxisVal": "timestamp",
+   "followingViewWidth": 60,
+   "sidebarDimension": 240
+  },
+  "Plot!eyaw": {
+   "lichtblickPanelTitle": "Yaw error",
+   "yAxisLabel": "rad",
+   "paths": [
+    {
+     "value": "/j100_0924_sim/greenhouse/eval/wheel_odom_error.data[3]",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "wheel odom - truth",
+     "color": "#f5a524"
+    },
+    {
+     "value": "/j100_0924_sim/greenhouse/eval/ekf_error.data[3]",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "EKF - truth",
+     "color": "#0091ff"
+    }
+   ],
+   "showXAxisLabels": true,
+   "showYAxisLabels": true,
+   "showLegend": true,
+   "legendDisplay": "floating",
+   "showPlotValuesInLegend": true,
+   "isSynced": true,
+   "xAxisVal": "timestamp",
+   "followingViewWidth": 60,
+   "sidebarDimension": 240
+  },
+  "Plot!evx": {
+   "lichtblickPanelTitle": "vx error",
+   "yAxisLabel": "m/s",
+   "paths": [
+    {
+     "value": "/j100_0924_sim/greenhouse/eval/wheel_odom_error.data[4]",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "wheel odom - truth",
+     "color": "#f5a524"
+    },
+    {
+     "value": "/j100_0924_sim/greenhouse/eval/ekf_error.data[4]",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "EKF - truth",
+     "color": "#0091ff"
+    }
+   ],
+   "showXAxisLabels": true,
+   "showYAxisLabels": true,
+   "showLegend": true,
+   "legendDisplay": "floating",
+   "showPlotValuesInLegend": true,
+   "isSynced": true,
+   "xAxisVal": "timestamp",
+   "followingViewWidth": 60,
+   "sidebarDimension": 240
+  },
+  "Plot!ewz": {
+   "lichtblickPanelTitle": "wz error",
+   "yAxisLabel": "rad/s",
+   "paths": [
+    {
+     "value": "/j100_0924_sim/greenhouse/eval/wheel_odom_error.data[5]",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "wheel odom - truth",
+     "color": "#f5a524"
+    },
+    {
+     "value": "/j100_0924_sim/greenhouse/eval/ekf_error.data[5]",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "EKF - truth",
+     "color": "#0091ff"
+    }
+   ],
+   "showXAxisLabels": true,
+   "showYAxisLabels": true,
+   "showLegend": true,
+   "legendDisplay": "floating",
+   "showPlotValuesInLegend": true,
+   "isSynced": true,
+   "xAxisVal": "timestamp",
+   "followingViewWidth": 60,
+   "sidebarDimension": 240
+  },
+  "Plot!buttons": {
+   "lichtblickPanelTitle": "Buttons (1 = pressed)",
+   "yAxisLabel": "",
+   "paths": [
+    {
+     "value": "/j100_0924_sim/joy_teleop/joy.buttons[0]",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "0 Cross",
+     "color": "#e5484d"
+    },
+    {
+     "value": "/j100_0924_sim/joy_teleop/joy.buttons[1]",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "1 Circle",
+     "color": "#30a46c"
+    },
+    {
+     "value": "/j100_0924_sim/joy_teleop/joy.buttons[2]",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "2 Square",
+     "color": "#0091ff"
+    },
+    {
+     "value": "/j100_0924_sim/joy_teleop/joy.buttons[3]",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "3 Triangle",
+     "color": "#f5a524"
+    },
+    {
+     "value": "/j100_0924_sim/joy_teleop/joy.buttons[4]",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "4 L1 (enable)",
+     "color": "#8e4ec6"
+    },
+    {
+     "value": "/j100_0924_sim/joy_teleop/joy.buttons[5]",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "5 R1 (turbo)",
+     "color": "#12a594"
+    },
+    {
+     "value": "/j100_0924_sim/joy_teleop/joy.buttons[6]",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "6 Share",
+     "color": "#e5484d"
+    },
+    {
+     "value": "/j100_0924_sim/joy_teleop/joy.buttons[7]",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "7 Options",
+     "color": "#30a46c"
+    },
+    {
+     "value": "/j100_0924_sim/joy_teleop/joy.buttons[8]",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "8 PS",
+     "color": "#0091ff"
+    },
+    {
+     "value": "/j100_0924_sim/joy_teleop/joy.buttons[9]",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "9 L3",
+     "color": "#f5a524"
+    },
+    {
+     "value": "/j100_0924_sim/joy_teleop/joy.buttons[10]",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "10 R3",
+     "color": "#8e4ec6"
+    },
+    {
+     "value": "/j100_0924_sim/joy_teleop/joy.buttons[11]",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "11 D-pad left",
+     "color": "#12a594"
+    },
+    {
+     "value": "/j100_0924_sim/joy_teleop/joy.buttons[12]",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "12 D-pad right",
+     "color": "#e5484d"
+    },
+    {
+     "value": "/j100_0924_sim/joy_teleop/joy.buttons[13]",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "13 D-pad up",
+     "color": "#30a46c"
+    },
+    {
+     "value": "/j100_0924_sim/joy_teleop/joy.buttons[14]",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "14 D-pad down",
+     "color": "#0091ff"
+    }
+   ],
+   "showXAxisLabels": true,
+   "showYAxisLabels": true,
+   "showLegend": true,
+   "legendDisplay": "floating",
+   "showPlotValuesInLegend": true,
+   "isSynced": true,
+   "xAxisVal": "timestamp",
+   "followingViewWidth": 60,
+   "sidebarDimension": 240
+  },
+  "Plot!sticks": {
+   "lichtblickPanelTitle": "Sticks (axes 0, 1, 3, 4)",
+   "yAxisLabel": "-1..1",
+   "paths": [
+    {
+     "value": "/j100_0924_sim/joy_teleop/joy.axes[0]",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "0 left X",
+     "color": "#e5484d"
+    },
+    {
+     "value": "/j100_0924_sim/joy_teleop/joy.axes[1]",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "1 left Y",
+     "color": "#30a46c"
+    },
+    {
+     "value": "/j100_0924_sim/joy_teleop/joy.axes[3]",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "3 right X",
+     "color": "#0091ff"
+    },
+    {
+     "value": "/j100_0924_sim/joy_teleop/joy.axes[4]",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "4 right Y",
+     "color": "#f5a524"
+    }
+   ],
+   "showXAxisLabels": true,
+   "showYAxisLabels": true,
+   "showLegend": true,
+   "legendDisplay": "floating",
+   "showPlotValuesInLegend": true,
+   "isSynced": true,
+   "xAxisVal": "timestamp",
+   "followingViewWidth": 60,
+   "sidebarDimension": 240
+  },
+  "Plot!triggers": {
+   "lichtblickPanelTitle": "Triggers L2 / R2 (axes 2, 5)",
+   "yAxisLabel": "",
+   "paths": [
+    {
+     "value": "/j100_0924_sim/joy_teleop/joy.axes[2]",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "2 L2",
+     "color": "#e5484d"
+    },
+    {
+     "value": "/j100_0924_sim/joy_teleop/joy.axes[5]",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "5 R2",
+     "color": "#30a46c"
+    }
+   ],
+   "showXAxisLabels": true,
+   "showYAxisLabels": true,
+   "showLegend": true,
+   "legendDisplay": "floating",
+   "showPlotValuesInLegend": true,
+   "isSynced": true,
+   "xAxisVal": "timestamp",
+   "followingViewWidth": 60,
+   "sidebarDimension": 240
+  },
+  "Plot!cmd": {
+   "lichtblickPanelTitle": "Drive command sent (after twist_mux)",
+   "yAxisLabel": "m/s, rad/s",
+   "paths": [
+    {
+     "value": "/j100_0924_sim/platform/cmd_vel.twist.linear.x",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "linear x",
+     "color": "#e5484d"
+    },
+    {
+     "value": "/j100_0924_sim/platform/cmd_vel.twist.angular.z",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "angular z",
+     "color": "#30a46c"
+    }
+   ],
+   "showXAxisLabels": true,
+   "showYAxisLabels": true,
+   "showLegend": true,
+   "legendDisplay": "floating",
+   "showPlotValuesInLegend": true,
+   "isSynced": true,
+   "xAxisVal": "timestamp",
+   "followingViewWidth": 60,
+   "sidebarDimension": 240
+  },
+  "RawMessages!gps": {
+   "lichtblickPanelTitle": "GPS fix",
+   "topicPath": "/j100_0924_sim/sensors/gps_0/fix",
+   "diffEnabled": false,
+   "diffMethod": "custom",
+   "diffTopicPath": "",
+   "showFullMessageForDiff": false,
+   "expansion": "all"
+  },
+  "Plot!battery": {
+   "lichtblickPanelTitle": "Battery voltage",
+   "yAxisLabel": "V",
+   "paths": [
+    {
+     "value": "/j100_0924_sim/platform/bms/state.voltage",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "voltage",
+     "color": "#e5484d"
+    }
+   ],
+   "showXAxisLabels": true,
+   "showYAxisLabels": true,
+   "showLegend": true,
+   "legendDisplay": "floating",
+   "showPlotValuesInLegend": true,
+   "isSynced": true,
+   "xAxisVal": "timestamp",
+   "followingViewWidth": 60,
+   "sidebarDimension": 240
+  },
+  "Plot!charge": {
+   "lichtblickPanelTitle": "Battery charge",
+   "yAxisLabel": "0..1",
+   "paths": [
+    {
+     "value": "/j100_0924_sim/platform/bms/state.percentage",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "charge",
+     "color": "#e5484d"
+    }
+   ],
+   "showXAxisLabels": true,
+   "showYAxisLabels": true,
+   "showLegend": true,
+   "legendDisplay": "floating",
+   "showPlotValuesInLegend": true,
+   "isSynced": true,
+   "xAxisVal": "timestamp",
+   "followingViewWidth": 60,
+   "sidebarDimension": 240
+  },
+  "DiagnosticSummary!diag": {
+   "lichtblickPanelTitle": "Diagnostics",
+   "pinnedIds": [],
+   "topicToRender": "/j100_0924_sim/diagnostics_agg",
+   "hardwareIdFilter": "",
+   "sortByLevel": true
+  },
+  "Greenhouse.Subsystem graph!graph": {
+   "subsystem": "drive"
+  },
+  "Image!cam1_main": {
+   "lichtblickPanelTitle": "Gimbal camera 1 (left)",
+   "imageMode": {
+    "imageTopic": "/j100_0924_sim/greenhouse/camera1/image"
+   }
+  },
+  "Image!rgb_main": {
+   "lichtblickPanelTitle": "RealSense colour (compressed)",
+   "imageMode": {
+    "imageTopic": "/j100_0924_sim/sensors/camera_0/color/compressed"
+   }
+  },
+  "Tab!hub": {
+   "activeTabIdx": 0,
+   "keepTabsMounted": true,
+   "tabs": [
+    {
+     "title": "Robot and sensors",
+     "layout": {
+      "direction": "row",
+      "first": "3D!robot",
+      "second": {
+       "direction": "column",
+       "first": "Image!cam1_main",
+       "second": "Image!rgb_main",
+       "splitPercentage": 50.0
+      },
+      "splitPercentage": 60
+     }
+    },
+    {
+     "title": "Cameras",
+     "layout": {
+      "direction": "row",
+      "first": {
+       "direction": "column",
+       "first": "Image!cam1",
+       "second": "Image!cam1mono",
+       "splitPercentage": 50.0
+      },
+      "second": {
+       "direction": "row",
+       "first": {
+        "direction": "column",
+        "first": "Image!cam2",
+        "second": "Image!cam2mono",
+        "splitPercentage": 50.0
+       },
+       "second": {
+        "direction": "column",
+        "first": "Image!rgb",
+        "second": "Image!depth",
+        "splitPercentage": 50.0
+       },
+       "splitPercentage": 50.0
+      },
+      "splitPercentage": 33.3
+     }
+    },
+    {
+     "title": "IMU and odometry",
+     "layout": {
+      "direction": "row",
+      "first": {
+       "direction": "column",
+       "first": "Plot!acc",
+       "second": "Plot!gyro",
+       "splitPercentage": 50.0
+      },
+      "second": {
+       "direction": "column",
+       "first": "Plot!vel",
+       "second": "Plot!pos",
+       "splitPercentage": 50.0
+      },
+      "splitPercentage": 50.0
+     }
+    },
+    {
+     "title": "Odometry vs truth (sim)",
+     "layout": {
+      "direction": "row",
+      "first": {
+       "direction": "column",
+       "first": "Plot!x",
+       "second": {
+        "direction": "column",
+        "first": "Plot!y",
+        "second": "Plot!yaw",
+        "splitPercentage": 50.0
+       },
+       "splitPercentage": 33.3
+      },
+      "second": {
+       "direction": "column",
+       "first": "Plot!vx",
+       "second": "Plot!wz",
+       "splitPercentage": 50.0
+      },
+      "splitPercentage": 50.0
+     }
+    },
+    {
+     "title": "Odometry error (sim)",
+     "layout": {
+      "direction": "row",
+      "first": {
+       "direction": "column",
+       "first": "Plot!eplanar",
+       "second": {
+        "direction": "column",
+        "first": "Plot!ex",
+        "second": "Plot!ey",
+        "splitPercentage": 50.0
+       },
+       "splitPercentage": 33.3
+      },
+      "second": {
+       "direction": "column",
+       "first": "Plot!eyaw",
+       "second": {
+        "direction": "column",
+        "first": "Plot!evx",
+        "second": "Plot!ewz",
+        "splitPercentage": 50.0
+       },
+       "splitPercentage": 33.3
+      },
+      "splitPercentage": 50.0
+     }
+    },
+    {
+     "title": "Controller",
+     "layout": {
+      "direction": "row",
+      "first": "Plot!buttons",
+      "second": {
+       "direction": "column",
+       "first": "Plot!sticks",
+       "second": {
+        "direction": "column",
+        "first": "Plot!triggers",
+        "second": "Plot!cmd",
+        "splitPercentage": 50.0
+       },
+       "splitPercentage": 50.0
+      },
+      "splitPercentage": 35
+     }
+    },
+    {
+     "title": "System graph (sim)",
+     "layout": "Greenhouse.Subsystem graph!graph"
+    },
+    {
+     "title": "GPS, battery, health",
+     "layout": {
+      "direction": "row",
+      "first": "RawMessages!gps",
+      "second": {
+       "direction": "column",
+       "first": {
+        "direction": "column",
+        "first": "Plot!battery",
+        "second": "Plot!charge",
+        "splitPercentage": 50.0
+       },
+       "second": "DiagnosticSummary!diag",
+       "splitPercentage": 40
+      },
+      "splitPercentage": 35
+     }
+    }
+   ]
+  }
+ },
+ "globalVariables": {},
+ "userNodes": {},
+ "playbackConfig": {
+  "speed": 1
+ },
+ "layout": "Tab!hub"
+}

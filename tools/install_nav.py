@@ -1,4 +1,4 @@
-"""Install a consistent Jazzy Nav2 1.3.13 patch release; record exact apt builds."""
+"""Install the pinned Jazzy Nav2 package set and verify its BehaviorTree.CPP ABI."""
 import json
 import subprocess
 from pathlib import Path

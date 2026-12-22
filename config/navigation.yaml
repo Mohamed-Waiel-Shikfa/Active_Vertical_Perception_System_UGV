@@ -28,7 +28,7 @@ controller_server:
     use_sim_time: true
     controller_frequency: 20.0
     enable_stamped_cmd_vel: true
-    odom_topic: /greenhouse/nav/odom
+    odom_topic: "@NAV_ODOM_TOPIC@"
     odom_duration: 0.1
     min_x_velocity_threshold: 0.001
     min_y_velocity_threshold: 0.001
@@ -84,7 +84,7 @@ bt_navigator:
     use_sim_time: true
     global_frame: greenhouse
     robot_base_frame: "@NAV_BASE@"
-    odom_topic: /greenhouse/nav/odom
+    odom_topic: "@NAV_ODOM_TOPIC@"
     bt_loop_duration: 100
     default_server_timeout: 2000
     wait_for_service_timeout: 5000

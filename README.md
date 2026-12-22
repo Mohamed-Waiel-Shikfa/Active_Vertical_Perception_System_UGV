@@ -4,7 +4,15 @@ A Clearpath Jackal (J100) drives through a physically uneven greenhouse with an 
 vertical actuator on its rear deck. Two RGB cameras on XF C-200T 3-axis stabilising gimbals
 hang under the lift carriage (camera 1 looks left, camera 2 looks right). It is a test bed for
 active vertical perception: moving cameras up and down plant rows from a ground robot.
-Everything runs in one Docker container; the host needs no ROS.
+The simulator runs in one Docker container. The host needs no ROS installation.
+
+## Research status
+
+This is a work-in-progress simulator for experiments with lift-mounted cameras. It includes
+manual driving, scripted missions, a 2D lidar, and live scenarios for testing disturbances.
+Nav2 uses Gazebo ground truth and a map generated from the world geometry. Sensor-based
+localisation, SLAM, and navigation around live scenario objects are still research goals.
+Use the launcher for simulation only.
 
 ## Quick start (Linux)
 
@@ -12,7 +20,8 @@ Needs Docker Engine usable by your user, Bash, and an X11 or Xwayland session fo
 The pinned base image is linux/amd64, about 1.7 GB compressed; allow several GB of disk.
 
 ```bash
-cd /path/to/jackal-greenhouse-sim
+git clone https://github.com/Mohamed-Waiel-Shikfa/Active_Vertical_Perception_System_UGV.git
+cd Active_Vertical_Perception_System_UGV
 bash run.sh
 ```
 
@@ -33,7 +42,7 @@ bash run.sh --help                              # every option, grouped, with ex
 | Drive it yourself | *(none)* | Builds if needed, opens the window. |
 | Restart fast | `--no-build` | Refused if the image was built from other sources; then run without it, or add `--allow-stale-image`. Editing `config/greenhouse.json` or `config/actuator.json` never needs a rebuild. |
 | Run without a window | `--headless` | Cameras still render, on the GPU if `/dev/dri` exists. Combine with `--script` for unattended runs. Not with `--rviz` or `--gui-test`. |
-| Watch topics, plots and cameras | `--viz` | Starts foxglove_bridge on `ws://127.0.0.1:8767` (this computer only), headless or with the window. Open it in a recent Lichtblick and import `config/foxglove-layout.json`; its System graph tab (one robot subsystem at a time) needs the panel extension, installed once with `bash viz/subsystem-graph/install.sh` (Node and npm on the host), then a Lichtblick restart. The layout assumes namespace `j100_0000`; for another namespace edit its topic names. Details: [docs/TECHNICAL.md](docs/TECHNICAL.md#visualisation-hub---viz). |
+| Watch topics, plots and cameras | `--viz` | Opens a local connection for [Lichtblick](#lichtblick-interface) with or without the Gazebo window. |
 | Script a mission | `--script FILE` | Only in the default run mode (window or `--headless`). |
 | Replay a scenario | `--scenario FILE` | Seed, config overrides, robot start, obstacles and timed events from one JSON ([example](config/scenario.example.json), [schema](docs/TECHNICAL.md#scenarios-and-perturbation-objects)). Only in the default run mode. |
 | Check everything starts | `--smoke-test` | Implies `--headless`; exits 0 on pass. At most 4 minutes. |
@@ -48,6 +57,50 @@ Setup folder: if `./robot.yaml` exists in this folder it is used; otherwise
 `runtime/clearpath/` is used and seeded once from `config/robot.example.yaml`. An existing
 `robot.yaml` is never overwritten. Robot namespace, stock wheel controllers and bridges are
 kept as Clearpath generates them.
+
+## Lichtblick interface
+
+Lichtblick displays the Jackal's 3D model, sensor streams, and odometry while the simulation runs.
+Use the Gazebo panel, terminal teleop, or a script to drive the simulator while you watch.
+
+1. From the repository root, start the simulation and its Foxglove bridge.
+
+   ```bash
+   bash run.sh --headless --viz
+   ```
+
+   Drop `--headless` to keep the Gazebo window open. Port `8767` is local to this machine and
+   supports one `--viz` session at a time.
+2. Open Lichtblick and choose **Open connection → Foxglove WebSocket**. Enter
+   `ws://127.0.0.1:8767`. Use a Lichtblick version that supports `foxglove.sdk.v1`.
+   [Lichtblick desktop releases](https://github.com/lichtblick-suite/lichtblick/releases)
+3. In **Layouts**, choose **Import from file** and select the simulator layout.
+   [config/lichtblick-sim.json](config/lichtblick-sim.json)
+
+| Tab | What to look at |
+|---|---|
+| **Robot and sensors** | The 3D Jackal, TF frames, simulated 2D lidar, and a camera preview. |
+| **Cameras** | Colour and grayscale feeds from the left and right lift-mounted cameras. |
+| **IMU and odometry** | IMU acceleration and angular velocity, wheel odometry, and filtered odometry. |
+| **Odometry vs truth (sim)** and **Odometry error (sim)** | Compare wheel odometry and the Clearpath EKF with Gazebo ground truth. |
+| **System graph (sim)** | Choose a subsystem to inspect its ROS nodes, topic connections, and live message rates. |
+| **Controller** and **GPS, battery, health** | Controller inputs, drive commands, and hardware telemetry when the source publishes them. |
+
+To enable **System graph (sim)** in Lichtblick desktop, run the installer with Node.js and npm
+available on the host, then restart Lichtblick. The other tabs work without the extension.
+
+```bash
+bash viz/subsystem-graph/install.sh
+```
+
+Both layouts come from the same generator. For the physical Jackal, import the real layout and
+connect to your robot's Foxglove bridge. Topics vary with the connected hardware, so panels wait
+for the corresponding data. The real and simulator layouts use `j100_0924` and `j100_0924_sim`
+respectively. [Real Jackal layout](config/lichtblick-real.json) · [Layout generator](tools/make_layout.py)
+
+If panels stay blank after upgrading from `v0.1.0`, check `system.ros2.namespace` in your
+existing `robot.yaml`. Use `j100_0924_sim` with the supplied simulator layout, or regenerate it
+for your own namespace. [Visualisation reference](docs/TECHNICAL.md#visualisation-hub---viz)
 
 ## Controls
 
@@ -145,7 +198,7 @@ across them, positive yaw counterclockwise. **Cancel**, an arrow key or Stop can
 an idle keyboard does not fight navigation. After a terrain/contact Apply, press Go again.
 
 Nav2 Jazzy plans with Smac 2D and follows the path with Regulated Pure Pursuit, using the
-simulator's true pose and velocity rather than wheel odometry (there is no SLAM or lidar).
+simulator's true pose and velocity. The lidar publishes scans for observation and offline evaluation.
 **Go** drives at the panel's **Drive (m/s)** on straights and turns at up to **Turn (rad/s)**.
 It turns towards the path first, slows before row-end hairpins and the goal, and limits
 wheelspin. A goal facing away from the arrival direction ends with a short docking move. Success
@@ -192,8 +245,17 @@ docker exec jackal_greenhouse /ros_entrypoint.sh python3 /opt/greenhouse/tools/s
 bash run.sh --scenario runtime/clearpath/greenhouse/my-scenario.json   # replay it later
 ```
 
-Presentation demos (Lichtblick tour, live perturbations, baseline experiment) and their run
-commands: [demos/README.md](demos/README.md).
+## Research workflows
+
+| Workflow | What the source reproduces |
+|---|---|
+| [Multi-height camera survey](self_driving/advanced_use.py) | Drive greenhouse rows and capture left and right camera images at several lift heights. |
+| [Scenario playback](demos/scenarios/disturbances.json) and [live perturbations](demos/live_perturbations.py) | Replay timed events, place objects in an aisle, and inspect them with the lidar and camera. |
+| [Sensor and odometry baseline](demos/experiment_baseline.py) | Audit sensor rates and TF, compare odometry on two terrain settings, and build a lidar occupancy map using the simulator's true pose. |
+| [Map scoring](tools/score_map.py) | Compare an occupancy map with the map generated from the world's collision geometry. |
+
+The scripts generate their own outputs when run. See the [demo commands](demos/README.md) and
+[technical reference](docs/TECHNICAL.md) for the setup and methods.
 
 ## Printable mount
 
@@ -213,7 +275,8 @@ keep the rear HMI / Motion Stop accessible. The selected startup mount is also w
 | Keys do nothing | Click the 3D scene: an input field or another window has focus. |
 | Robot reacts slowly, everything feels sluggish | The sim runs slower than real time. Do not use `--software-rendering` unless the GPU fails; check `ls /dev/dri`. Lower Drive/Turn under **Robot** for gentler starts and stops. |
 | Navigation stays "Starting" | Occasional Nav2 lifecycle race at startup; restart the container. |
-| Build fails: `Locked compatible binary ... is unavailable` | ROS apt republished Nav2; refresh `config/nav-packages.lock.json` to the current builds of the same release. |
+| Nav2 plans through an object added by a scenario | Live scenario objects are missing from the navigation map. Watch the simulation and stop the robot when needed. |
+| Build fails: `Locked compatible binary ... is unavailable` | The pinned packages have left the ROS APT repository. Refresh the Nav2 and BehaviorTree.CPP pins as a compatible set, then verify with the Docker build and smoke test. |
 | Host runs low on memory | One simulation at a time. Copy the command from `bash run.sh --dry-run ...` and add `--memory 5g --memory-swap 5g`. |
 
 Physics assumptions, dimensions, verification commands and implementation notes:

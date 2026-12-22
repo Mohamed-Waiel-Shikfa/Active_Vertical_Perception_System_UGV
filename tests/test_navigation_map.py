@@ -62,7 +62,7 @@ class NavigationMapTests(unittest.TestCase):
         # A latched checker leaks "XY reached" into the next goal; the gateway finishes goals.
         self.assertFalse(checker["stateful"])
         self.assertLessEqual(checker["xy_goal_tolerance"],.075)
-        self.assertEqual(config["controller_server"]["ros__parameters"]["odom_topic"],"/greenhouse/nav/odom")
+        self.assertEqual(config["controller_server"]["ros__parameters"]["odom_topic"],"@NAV_ODOM_TOPIC@")
         tree=(root/"config/navigate.xml").read_text()
         self.assertIn('RateController hz="1.0"',tree)
         # Static costmaps: replan only for an invalid path or a new goal, never periodically.

@@ -181,7 +181,7 @@ class Gateway(Node):
         self.load_local_map()
         self.load_motion_limits()
         self.trace=NavigationJournal(self.directory)
-        self.odom_pub=self.create_publisher(Odometry,"/greenhouse/nav/odom",10)
+        self.odom_pub=self.create_publisher(Odometry,self.prefix+"/greenhouse/nav/odom",10)
         self.output=self.create_publisher(TwistStamped,self.prefix+"/greenhouse/nav_cmd",10)
         self.tf=TransformBroadcaster(self)
         self.static_tf=StaticTransformBroadcaster(self)
@@ -190,7 +190,7 @@ class Gateway(Node):
         identity.child_frame_id=self.nav_odom
         identity.transform.rotation.w=1.0
         self.static_tf.sendTransform(identity)
-        self.create_subscription(String,"/greenhouse/physics",self.physics,qos_profile_sensor_data,
+        self.create_subscription(String,self.prefix+"/greenhouse/physics",self.physics,qos_profile_sensor_data,
                                  callback_group=self.feedback_group)
         self.create_subscription(TwistStamped,self.prefix+"/cmd_vel",self.manual,10,callback_group=self.control_group)
         self.create_subscription(Empty,self.prefix+"/greenhouse/manual_override",lambda _:self.cancel_now("Manual override"),10,

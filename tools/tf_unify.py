@@ -174,7 +174,7 @@ def main():
                 self.create_subscription(TFMessage, prefix + "/tf_static", self.static_update, QoSProfile(
                     depth=100, durability=DurabilityPolicy.TRANSIENT_LOCAL))
             self.publish_static()
-            self.create_subscription(String, "/greenhouse/physics", self.physics, qos_profile_sensor_data)
+            self.create_subscription(String, prefix + "/greenhouse/physics", self.physics, qos_profile_sensor_data)
             # The EKF's TF is built from this message (same stamp and pose), so the chain stays exact.
             self.create_subscription(Odometry, prefix + "/platform/odom/filtered", self.estimate, 10)
 

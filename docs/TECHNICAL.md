@@ -184,7 +184,7 @@ host, so its cost is below run-to-run variation.
 
 Headless run, robot at rest at spawn, 18 s of sim time, RTF 0.60 (Iris Xe through `/dev/dri`, both
 cameras and the lidar on). Rates come from the message header stamps, so they are in sim time.
-`<ns>` is `j100_0000` in the default robot.yaml. Noise models were read from
+`<ns>` is `j100_0924_sim` in the default robot.yaml. Noise models were read from
 `SETUP/greenhouse/robot.expanded.urdf`; `runtime-world.sdf` defines none.
 
 | Topic | Type | Stated rate | Measured | frame_id | Noise model |
@@ -198,7 +198,7 @@ cameras and the lidar on). Rates come from the message header stamps, so they ar
 | `<ns>/greenhouse/camera2/image` | `sensor_msgs/Image` | 10 Hz | 9.33 Hz | `camera2_optical` | none |
 | `<ns>/greenhouse/camera{1,2}/camera_info` | `sensor_msgs/CameraInfo` | 10 Hz | 10.0 Hz | `camera{1,2}_optical` | n/a |
 | `<ns>/sensors/gps_0/fix` | `sensor_msgs/NavSatFix` | 10 Hz (Clearpath `j100.urdf.xacro`) | 10.0 Hz | `gps_0_link` | none |
-| `/greenhouse/ground_truth` | `tf2_msgs/TFMessage` | 50 Hz (`PosePublisher`) | 50.0 Hz | `greenhouse` → `<ns>/robot`, plus link poses in `<ns>/robot` | none (truth) |
+| `<ns>/greenhouse/ground_truth` | `tf2_msgs/TFMessage` | 50 Hz (`PosePublisher`) | 50.0 Hz | `greenhouse` → `<ns>/robot`, plus link poses in `<ns>/robot` | none (truth) |
 | `<ns>/platform/joint_states` | `sensor_msgs/JointState` | 50 Hz wheels plus the lift/gimbal `JointStatePublisher` (no rate set) | 549 Hz combined | `base_link` | none |
 
 Both camera_info streams arrive at 10.0 Hz, so every frame is rendered; the missing images (about
@@ -338,12 +338,9 @@ steep/multilevel scenes but needs a new mesh/map pipeline here. acados supplies
 optimization, requiring calibrated dynamics and custom navigation integration.
 None is dismissed as unavailable or unmaintained.
 
-The pinned Clearpath base had partial Nav2 1.3.12; available Jazzy packages require
-the coherent 1.3.13 patch family. The image installer checks that exact release
-and installs the exact builds in `config/nav-packages.lock.json`, including the
-directly coupled BehaviorTree.CPP 4.10.0 runtime. The lock was refreshed in
-October 2026 to the September 2026 rebuilds of the same 1.3.13/4.10.0 releases
-after the original builds left the apt repository. The image's
+The pinned Clearpath base includes part of Nav2 1.3.12. The image installer aligns the
+whole Nav2 package set to the exact Jazzy builds in `config/nav-packages.lock.json`,
+including the compatible BehaviorTree.CPP runtime. The image's
 `/opt/greenhouse/nav-packages.lock.json` records installed versions, resolved
 library/SONAME and verified required constructor/destructor exports (`ldd -r`,
 `nm`). Missing locked binaries or unresolved ABI fail the build, never trigger
@@ -351,7 +348,7 @@ symlink/stub workarounds or silent release changes. It adds only the needed
 components and aligns the already-installed Nav2 family; no host install, new
 image family, AMCL, SLAM, lidar, velocity smoother or automatic recovery motion.
 
-Native `PostUpdate` publishes `/greenhouse/physics` at 50 Hz **simulation time**:
+Native `PostUpdate` publishes gz topic `/greenhouse/physics` (bridged to ROS as `<ns>/greenhouse/physics`) at 50 Hz **simulation time**:
 physical base_link world X/Y/yaw and signed world velocity projected onto yaw-only
 body axes, plus yaw derivative (roll/pitch angular contributions included).
 Source identity, entity IDs and monotonic simulation timestamps are retained.
@@ -360,7 +357,7 @@ feedback bounds, a 100 ms wall deadline also requests publication, **only on a
 new, unpaused physical step**. That step's actual pose/twist/time are sampled;
 cached data is never restamped. Sequence and trigger are reported. The original
 50 Hz simulation deadline and 1.5 s wall-loss / 0.12 s simulation-age guards remain.
-`/greenhouse/nav/odom` and one dedicated TF subtree use only this observation:
+`<ns>/greenhouse/nav/odom` and one dedicated TF subtree use only this observation:
 `greenhouse -> <namespace>/nav_odom` is identity; `nav_odom -> nav_base` is its
 planar pose. No competing stock `odom -> base_link` transform is published.
 The stock wheel+IMU EKF and sensor configuration remain available but are **not**
@@ -385,12 +382,12 @@ greenhouse ─┬─ <ns>/nav_odom ── <ns>/nav_base          (gateway, truth
   One direction only, so there is no loop; with the root namespace there is no relay.
 - `map -> odom` is a **truth localiser**, evaluation-only scaffolding for the correction an
   estimator (M4) or SLAM (M6) will publish instead: T(map←base_link, truth) · T(odom←base_link,
-  EKF)⁻¹. Truth is `/greenhouse/physics` (the base_link link pose, full 6 DoF), interpolated at
+  EKF)⁻¹. Truth is `<ns>/greenhouse/physics` (the base_link link pose, full 6 DoF), interpolated at
   each new `platform/odom/filtered` stamp (the EKF builds its TF from that message) and stamped
   with it, so `greenhouse -> base_link` through the chain equals truth. Because the stock EKF
   runs in `two_d_mode`, terrain height, roll and pitch land in `map -> odom`.
 - Nothing in navigation reads `map`, `odom` or `base_link`; the gateway, Nav2 frames and
-  parameters are unchanged. The ground-truth topic `/greenhouse/ground_truth` stays off `/tf`.
+  parameters are unchanged. The ground-truth topic `<ns>/greenhouse/ground_truth` stays off `/tf`.
 - Checked 2026-10-29 (headless, `sample_use.py` driving): 35 frames, one root; chain vs truth
   < 1e-13 m and 1e-7 rad; chain vs `nav_base` x/y < 1e-13 m, yaw < 1e-6 rad (z differs by the
   base_link height, about 0.07 m, since `nav_base` is planar); `map -> odom` at the EKF rate
@@ -598,7 +595,7 @@ sensor/mast substitution.
 ## Drive the robot
 
 In Gazebo, use the **Drive and parameters** panel. Its topic is generated from the
-actual `robot.yaml` namespace. For the example it is `/j100_0000/cmd_vel`.
+actual `robot.yaml` namespace. For the example it is `/j100_0924_sim/cmd_vel`.
 Harmonic's stock Teleop plugin reads the topic from XML, but does not read
 velocity-limit XML tags; this project's native replacement uses explicit runtime
 properties instead. GUI speed controls remain authoritative. The GUI publishes a
@@ -643,11 +640,11 @@ For other ROS tools, the real interfaces are:
 
 | Interface | Example namespace | Type |
 |---|---|---|
-| Command input | `/j100_0000/cmd_vel` | `geometry_msgs/msg/TwistStamped` |
-| Filtered odometry | `/j100_0000/platform/odom/filtered` | `nav_msgs/msg/Odometry` |
-| Controller manager | `/j100_0000/controller_manager` | ROS controller-manager services |
+| Command input | `/j100_0924_sim/cmd_vel` | `geometry_msgs/msg/TwistStamped` |
+| Filtered odometry | `/j100_0924_sim/platform/odom/filtered` | `nav_msgs/msg/Odometry` |
+| Controller manager | `/j100_0924_sim/controller_manager` | ROS controller-manager services |
 | Clock | `/clock` | `rosgraph_msgs/msg/Clock` |
-| Added physics observation | `/greenhouse/ground_truth` | `tf2_msgs/msg/TFMessage` |
+| Added physics observation | `<ns>/greenhouse/ground_truth` | `tf2_msgs/msg/TFMessage` |
 
 For the root namespace, set `system.ros2.namespace: "/"`: use `/cmd_vel`,
 `/platform/odom/filtered` and `/controller_manager`. This Clearpath version rejects
@@ -661,30 +658,34 @@ input. `ros2` commands used with `docker exec` should be preceded by
 `foxglove_bridge` (apt package 3.4.1, sim time, port 8767, published by Docker on host
 127.0.0.1 only), `tools/pose_error.py` (node `greenhouse_eval`) and `tools/ros_graph.py`
 (node `greenhouse_ros_graph`, see "System graph" below). The bridge speaks the
-Foxglove WebSocket protocol with subprotocol `foxglove.sdk.v1`; it rejects clients that offer
-only `foxglove.websocket.v1`, so use the Foxglove app or a Lichtblick release that offers
-both. Connect to `ws://127.0.0.1:8767` and import `config/foxglove-layout.json` (tabs:
-robot/TF/lidar 3D view and cameras; system graph; odometry vs truth; odometry error; IMU).
+Foxglove WebSocket protocol with subprotocol `foxglove.sdk.v1`. Use a client that supports it.
+Connect to `ws://127.0.0.1:8767` and import `config/lichtblick-sim.json`. It is the same
+layout as the real robot's `config/lichtblick-real.json`, both written by `tools/make_layout.py`
+(tabs: robot and sensors, cameras, IMU and odometry, odometry vs truth, odometry error, controller,
+system graph, GPS/battery/health); only the namespace differs, so a panel whose sensor one robot
+lacks waits for data. [Lichtblick setup](../README.md#lichtblick-interface)
 The 3D panel sets `scene.meshUpAxis: "z_up"`: Lichtblick's default `y_up` turns every STL 90°
 about x (three.js convention), which splits the Jackal into a standing chassis and flat wheels.
-Only five frames show axes (`base_link`, `lidar2d_0_laser`, `camera{1,2}_link`,
-`fpb30_carriage`); `map`, `odom` and `greenhouse` stay hidden so no line runs to the world origin. The
-layout is written for namespace `j100_0000`; another namespace needs its topic names edited.
+The selected frames that show axes are listed in `SHOWN_FRAMES` in `tools/make_layout.py`.
+`map`, `odom` and `greenhouse` stay hidden so no line runs to the world origin. For a custom
+simulator namespace, set `SIM_NS` to match `system.ros2.namespace` in your `robot.yaml`, then run
+`python3 tools/make_layout.py` and import the regenerated layout. Change `REAL_NS` for a physical
+robot with a different namespace.
 Only one `--viz` simulation can run at a time (fixed host port).
 
 Error topics, `std_msgs/msg/Float64MultiArray`, one message per odometry message (50 Hz sim):
 
 | Topic | Estimate |
 |---|---|
-| `/greenhouse/eval/ekf_error` | `<ns>/platform/odom/filtered` (Clearpath EKF) |
-| `/greenhouse/eval/wheel_odom_error` | `<ns>/platform/odom` (diff-drive wheel odometry) |
+| `<ns>/greenhouse/eval/ekf_error` | `<ns>/platform/odom/filtered` (Clearpath EKF) |
+| `<ns>/greenhouse/eval/wheel_odom_error` | `<ns>/platform/odom` (diff-drive wheel odometry) |
 
 `data` index (also listed in `layout.dim[0].label`): 0-5 error = estimate − truth: x, y (m,
 greenhouse frame), planar norm (m), yaw (rad, wrapped to ±π), body vx (m/s), wz (rad/s);
 6-10 the aligned estimate x, y, yaw, vx, wz; 11-15 truth x, y, yaw, vx, wz. Plot paths look
-like `/greenhouse/eval/ekf_error.data[2]`.
+like `<ns>/greenhouse/eval/ekf_error.data[2]`.
 
-Truth is the `j100_0000/robot` entry (parent `greenhouse`) of `/greenhouse/ground_truth`,
+Truth is the `j100_0924_sim/robot` entry (parent `greenhouse`) of `<ns>/greenhouse/ground_truth`,
 interpolated to each odometry stamp. gz publishes poses only, so truth vx (along the heading)
 and wz are the central difference of the interpolated truth pose over ±0.05 s; errors are
 therefore published about 0.05 s sim behind the odometry. Odometry frames start at the spawn
@@ -712,7 +713,7 @@ them), `latched` for transient-local topics, or `silent`; a dashed outline means
 or no subscriber. Topics nobody publishes (e-stop, RC teleop) hide behind "Show unused inputs".
 
 Data comes from `tools/ros_graph.py`, which publishes the graph every 2 s (wall clock) as JSON
-in a `std_msgs/msg/String` on `/greenhouse/viz/graph`. Subsystem membership is the regex list
+in a `std_msgs/msg/String` on `<ns>/greenhouse/viz/graph`. Subsystem membership is the regex list
 `SUBSYSTEMS` there (topics may sit in several; unmatched ones go to "Other"). Plumbing is
 dropped (`NOISE_TOPICS`, `NOISE_NODES`: rosout, parameter events, `/clock`, lifecycle, bond,
 costmap raw/updates, controller statistics, foxglove_bridge) and each action's

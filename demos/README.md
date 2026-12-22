@@ -1,17 +1,15 @@
-# Demos (progress 2026-10-22 to 2026-11-05)
+# Demos
 
-Run everything from `jackal-greenhouse-sim/`. One sim at a time (the `--viz` port is fixed).
-Image is current: `--no-build` starts it immediately. Ctrl+C stops a sim.
+Run the commands from the repository root. Build the image first with `bash run.sh --build-only`.
+The demo commands reuse that image with `--no-build`. Run one `--viz` session at a time because
+the port is fixed. Ctrl+C stops the simulation.
 
-## Lichtblick setup (once per session)
+## Lichtblick setup
 
-1. Start a demo with `--viz` (below).
-2. Open Lichtblick → Open connection → Foxglove WebSocket → `ws://127.0.0.1:8767`.
-3. Layout menu → Import from file → `config/foxglove-layout.json`.
-   Tabs: Robot and cameras · System graph · Odometry vs truth · Odometry error · IMU.
-   (System graph panel is installed; if missing: `bash viz/subsystem-graph/install.sh`, restart Lichtblick.)
+Start a demo with `--viz`, then connect and import the simulator layout. The project README covers
+the connection, tabs, and optional System graph extension. [Lichtblick interface](../README.md#lichtblick-interface)
 
-## New demos
+## Visualisation and experiments
 
 | # | Shows | Command | Time |
 |---|---|---|---|
@@ -21,8 +19,10 @@ Image is current: `--no-build` starts it immediately. Ctrl+C stops a sim.
 | 3 | Experiment: sensor audit, odometry drift on 2 terrains, lidar-only map scored vs truth | `bash run.sh --no-build --headless --viz --script demos/experiment_baseline.py` | ~12 min |
 
 Drop `--headless` on 1 or 2 to also show the Gazebo window (objects visible there too).
+Run demo 2 before replaying its saved scenario. The perturbation and baseline scripts generate
+their outputs in `demos/results/`.
 
-## Existing demos (kept)
+## More ways to run the simulation
 
 | Shows | Command |
 |---|---|

@@ -6,6 +6,9 @@
 !config/greenhouse.json
 !config/robot.example.yaml
 !config/actuator.json
+!config/lichtblick-real.json
+!config/lichtblick-sim.json
+!config/scenario.example.json
 !config/nav-packages.txt
 !config/nav-packages.lock.json
 !config/navigation.yaml

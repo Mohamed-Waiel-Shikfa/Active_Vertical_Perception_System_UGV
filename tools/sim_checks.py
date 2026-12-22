@@ -62,7 +62,7 @@ class Observer(Node):
         self.last_poll_wall = 0
         prefix = f"/{state['namespace']}" if state["namespace"] else ""
         self.create_subscription(Clock, "/clock", self.clock_update, qos_profile_sensor_data)
-        self.create_subscription(TFMessage, "/greenhouse/ground_truth", self.pose_update, qos_profile_sensor_data)
+        self.create_subscription(TFMessage, prefix + "/greenhouse/ground_truth", self.pose_update, qos_profile_sensor_data)
         self.create_subscription(Odometry, prefix + "/platform/odom/filtered", self.odom_update, qos_profile_sensor_data)
         self.create_subscription(Imu, prefix + "/sensors/imu_0/data_raw", self.imu_update, qos_profile_sensor_data)
         self.client = self.create_client(ListControllers, state["controller_manager"] + "/list_controllers")

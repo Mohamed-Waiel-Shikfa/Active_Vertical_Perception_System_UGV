@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def main():
     config = ClearpathConfig(str(ROOT / "config" / "robot.example.yaml"))
     assert config.get_platform_model() == "j100"
-    assert str(config.system.namespace) == "j100_0000"
+    assert str(config.system.namespace) == "j100_0924_sim"
     paths = [Path("/ros_entrypoint.sh")]
     paths += [Path("/opt/ros/jazzy/share/clearpath_gz/launch") / name
               for name in ("simulation.launch.py", "gz_sim.launch.py", "robot_spawn.launch.py")]

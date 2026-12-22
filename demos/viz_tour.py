@@ -2,7 +2,7 @@
 """Demo 1: a narrated tour of the Lichtblick hub (sensors, TF, cameras, system graph, odometry error).
 
 Run:  bash run.sh --headless --viz --script demos/viz_tour.py
-Then connect Lichtblick to ws://127.0.0.1:8767 with config/foxglove-layout.json. Each "[tour]" line
+Then connect Lichtblick to ws://127.0.0.1:8767 with config/lichtblick-sim.json. Each "[tour]" line
 in the terminal names the tab to show while that step plays. About 3 min simulated.
 """
 import math

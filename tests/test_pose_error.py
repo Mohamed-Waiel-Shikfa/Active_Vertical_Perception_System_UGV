@@ -118,6 +118,9 @@ class PoseErrorMath(unittest.TestCase):
         self.assertEqual(named["wheel_odom"], "/j100_0000/platform/odom")
         self.assertEqual(named["camera1"], "/j100_0000/greenhouse/camera1/image")
         self.assertEqual(root["camera2"], "/greenhouse/camera2/image")
+        self.assertEqual(named["truth"], "/j100_0000/greenhouse/ground_truth")
+        self.assertEqual(pose_error.error_topics("j100_0000")["ekf"], "/j100_0000/greenhouse/eval/ekf_error")
+        self.assertEqual(pose_error.error_topics("")["wheel_odom"], "/greenhouse/eval/wheel_odom_error")
         self.assertEqual(len(pose_error.FIELDS), 16)
 
 

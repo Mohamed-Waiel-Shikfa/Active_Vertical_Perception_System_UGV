@@ -1,9 +1,9 @@
 // Lichtblick panel "Subsystem graph": the ROS graph of one robot subsystem at a time.
-// Data: tools/ros_graph.py on /greenhouse/viz/graph. Rates: messages this panel receives.
+// Data: tools/ros_graph.py on <namespace>/greenhouse/viz/graph. Rates: messages this panel receives.
 import ELK from "elkjs/lib/elk.bundled.js";
 
 import {
-  GRAPH_TOPIC, NODE_HEIGHT, RateMeter, TOPIC_HEIGHT, edgePath, elkGraph, shortName, shortType, view, viewKey,
+  GRAPH_SUFFIX, NODE_HEIGHT, RateMeter, TOPIC_HEIGHT, edgePath, elkGraph, findGraphTopic, shortName, shortType, view, viewKey,
 } from "./graph.js";
 
 const SVG = "http://www.w3.org/2000/svg";
@@ -60,6 +60,7 @@ function initPanel(context) {
   let layoutToken = 0;
   let layoutDirection = "";
   let subscribed = "";
+  let graphTopic; // found in the advertised topics, see findGraphTopic
   let rateNodes = new Map(); // topic -> [group, rate text]
   let pan = { x: 0, y: 0, k: 1 };
   let size = { width: 0, height: 0 };
@@ -69,7 +70,7 @@ function initPanel(context) {
   root.innerHTML = `<style>${CSS}</style><div class="sg-bar" role="tablist"></div>
     <div class="sg-stage"><svg><defs><marker id="sg-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7"
     markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" fill="var(--edge)"/></marker></defs>
-    <g class="world"></g></svg><div class="sg-msg">Waiting for ${GRAPH_TOPIC}. Start the sim with run.sh --viz.</div></div>`;
+    <g class="world"></g></svg><div class="sg-msg">Waiting for &lt;namespace&gt;${GRAPH_SUFFIX}. Start the sim with run.sh --viz.</div></div>`;
   context.panelElement.appendChild(root);
   const bar = root.querySelector(".sg-bar");
   const stage = root.querySelector(".sg-stage");
@@ -159,7 +160,7 @@ function initPanel(context) {
     const key = topics.join("\n");
     if (key === subscribed) return;
     subscribed = key;
-    context.subscribe([GRAPH_TOPIC, ...topics].map((topic) => ({ topic })));
+    context.subscribe([graphTopic, ...topics].filter(Boolean).map((topic) => ({ topic })));
   }
 
   async function relayout() {
@@ -245,10 +246,16 @@ function initPanel(context) {
     if (renderState.colorScheme) {
       for (const [k, v] of Object.entries(THEMES[renderState.colorScheme] ?? THEMES.dark)) root.style.setProperty(`--${k}`, v);
     }
+    const found = findGraphTopic(renderState.topics);
+    if (found && found !== graphTopic) {
+      graphTopic = found;
+      subscribed = "";
+      context.subscribe([{ topic: graphTopic }]);
+    }
     const now = performance.now() / 1000;
     let latest;
     for (const event of renderState.currentFrame ?? []) {
-      if (event.topic === GRAPH_TOPIC) latest = event.message.data;
+      if (event.topic === graphTopic) latest = event.message.data;
       else meter.push(event.topic, now);
     }
     if (latest !== undefined && latest !== graphText) {
@@ -263,7 +270,7 @@ function initPanel(context) {
   };
   context.watch("currentFrame");
   context.watch("colorScheme");
-  context.subscribe([{ topic: GRAPH_TOPIC }]);
+  context.watch("topics");
   return () => root.remove();
 }
 

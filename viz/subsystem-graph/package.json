@@ -1,7 +1,7 @@
 {
   "name": "subsystem-graph",
   "displayName": "Greenhouse",
-  "description": "ROS graph of one robot subsystem at a time, with routed edges and live rates. Reads /greenhouse/viz/graph (tools/ros_graph.py).",
+  "description": "ROS graph of one robot subsystem at a time, with routed edges and live rates. Reads <namespace>/greenhouse/viz/graph (tools/ros_graph.py).",
   "publisher": "greenhouse",
   "version": "0.1.0",
   "license": "UNLICENSED",

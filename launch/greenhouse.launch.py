@@ -2,6 +2,7 @@
 """Compose stock Clearpath robot spawning with a local custom Gazebo world."""
 import json
 import os
+import re
 import shlex
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -62,7 +63,7 @@ def launch_setup(context):
     actions.append(Node(
         package="ros_gz_bridge", executable="parameter_bridge", name="greenhouse_ground_truth_bridge",
         arguments=[pose_topic + "@tf2_msgs/msg/TFMessage[gz.msgs.Pose_V"],
-        remappings=[(pose_topic, "/greenhouse/ground_truth")],
+        remappings=[(pose_topic, prefix + "/ground_truth")],
         parameters=[{"use_sim_time": True}], output="screen"))
     spawn_args = {
         "setup_path": setup, "world": "greenhouse", "use_sim_time": "true",
@@ -108,10 +109,11 @@ def launch_setup(context):
             prefix + "/lift/state@std_msgs/msg/String[gz.msgs.StringMsg",
             prefix + "/lift/velocity@std_msgs/msg/Float64]gz.msgs.Double",
             prefix + "/camera/toggle@std_msgs/msg/Empty]gz.msgs.Empty",
-            "/greenhouse/physics@std_msgs/msg/String[gz.msgs.StringMsg",
+            "/greenhouse/physics@std_msgs/msg/String[gz.msgs.StringMsg",  # gz name; ROS side remapped below
             prefix + "/manual_override@std_msgs/msg/Empty[gz.msgs.Empty",
         ] + ([lidar["topic"] + "@sensor_msgs/msg/LaserScan[gz.msgs.LaserScan"] if lidar else []),
-        remappings=[(prefix + "/lift/joint_state", f"/{namespace}/platform/joint_states" if namespace else "/platform/joint_states")],
+        remappings=[(prefix + "/lift/joint_state", f"/{namespace}/platform/joint_states" if namespace else "/platform/joint_states"),
+                    ("/greenhouse/physics", prefix + "/physics")],
         parameters=[{"use_sim_time": True}], output="screen"))
     actions.append(IncludeLaunchDescription(
         PythonLaunchDescriptionSource(str(Path(get_package_share_directory("clearpath_viz")) / "launch" / "view_robot.launch.py")),
@@ -124,7 +126,7 @@ def launch_setup(context):
         actions.append(Node(
             package="foxglove_bridge", executable="foxglove_bridge", name="foxglove_bridge",
             parameters=[{"port": VIZ_PORT, "address": "0.0.0.0", "use_sim_time": True,
-                         "topic_whitelist": ["^(?!/greenhouse/ground_truth$).*"]}], output="screen"))
+                         "topic_whitelist": [f"^(?!{re.escape(prefix)}/ground_truth$).*"]}], output="screen"))
         actions.append(ExecuteProcess(cmd=["python3", str(ROOT / "tools" / "pose_error.py")], output="screen"))
         actions.append(ExecuteProcess(cmd=["python3", str(ROOT / "tools" / "ros_graph.py")], output="screen"))
     return actions

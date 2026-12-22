@@ -227,7 +227,8 @@ def prepare_navigation(assets: Path | str, directory: Path | str, namespace: str
     frame=(namespace.strip("/")+"/" if namespace.strip("/") else "")
     text=(Path(__file__).resolve().parents[1]/"config/navigation.yaml").read_text()
     for key,value in {"@MAP@":str(directory/"nav-map/map.yaml"),"@NAV_BASE@":frame+"nav_base",
-                      "@NAV_ODOM@":frame+"nav_odom","@MAP_TOPIC@":"/"+ns+"/map"}.items():
+                      "@NAV_ODOM@":frame+"nav_odom","@MAP_TOPIC@":"/"+ns+"/map",
+                      "@NAV_ODOM_TOPIC@":"/"+frame+"greenhouse/nav/odom"}.items():
         text=text.replace(key,value)
     data=yaml.safe_load(text)
     follow=data["controller_server"]["ros__parameters"]["FollowPath"]

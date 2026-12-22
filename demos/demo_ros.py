@@ -20,9 +20,10 @@ from rclpy.qos import qos_profile_sensor_data
 STATE = Path(os.environ.get("GREENHOUSE_STATE", "/etc/clearpath/greenhouse"))
 RUNTIME = json.loads((STATE / "runtime.json").read_text())
 NS = RUNTIME["namespace"]
-ROBOT = RUNTIME["robot_name"]  # child frame of the robot in /greenhouse/ground_truth
+ROBOT = RUNTIME["robot_name"]  # child frame of the robot in <ns>/greenhouse/ground_truth
 LIDAR = json.loads((STATE / "actuator.json").read_text())["lidar"]
-ERROR_TOPICS = {"ekf": "/greenhouse/eval/ekf_error", "wheel_odom": "/greenhouse/eval/wheel_odom_error"}
+GH = (f"/{NS}" if NS else "") + "/greenhouse"  # sim-only topics live under the robot namespace
+ERROR_TOPICS = {"ekf": GH + "/eval/ekf_error", "wheel_odom": GH + "/eval/wheel_odom_error"}
 # Fields of the error rows (tools/pose_error.py FIELDS): 6-8 aligned estimate x, y, yaw; 11-13 truth.
 EST, TRUTH = slice(6, 9), slice(11, 14)
 TRUTH_WINDOW_S = 900.0  # sim s of truth kept, enough to map a whole recorded lap afterwards
@@ -54,7 +55,7 @@ class Listener:
         self.truth = []            # (t, x, y, yaw), greenhouse frame, last TRUTH_WINDOW_S
         self.rates = {}            # topic -> [count, first stamp, last stamp]
         self.node.create_subscription(LaserScan, LIDAR["topic"], self._on_scan, qos_profile_sensor_data)
-        self.node.create_subscription(TFMessage, "/greenhouse/ground_truth", self._on_truth,
+        self.node.create_subscription(TFMessage, GH + "/ground_truth", self._on_truth,
                                       qos_profile_sensor_data)
         for key, topic in ERROR_TOPICS.items():
             self.node.create_subscription(Float64MultiArray, topic, self._on_error(key), 50)

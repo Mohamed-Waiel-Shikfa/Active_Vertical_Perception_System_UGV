@@ -25,6 +25,8 @@ ENDPOINTS = {
     "/unclassified": ("std_msgs/msg/String", ["/b"], []),
     "/tf_static": ("tf2_msgs/msg/TFMessage", ["/rsp"], ["/c"], True),
     "/only_viewer": ("std_msgs/msg/String", [], ["/foxglove_bridge"]),
+    NS + "/greenhouse/eval/ekf_error": ("std_msgs/msg/Float64MultiArray", ["/greenhouse_eval"], ["/d"]),
+    NS + "/greenhouse/viz/graph": ("std_msgs/msg/String", ["/greenhouse_viz"], ["/e"]),
 }
 
 
@@ -54,6 +56,10 @@ class RosGraph(unittest.TestCase):
         self.assertEqual(self.topics["/unclassified"]["subsystems"], ["other"])
         ids = [s["id"] for s in self.out["subsystems"]]
         self.assertEqual(ids, [s[0] for s in graph.SUBSYSTEMS] + ["other"])
+
+    def test_sim_only_topics_live_under_the_namespace(self):
+        self.assertEqual(self.topics[NS + "/greenhouse/eval/ekf_error"]["subsystems"], ["evaluation"])
+        self.assertNotIn(NS + "/greenhouse/viz/graph", self.topics)  # the panel's own feed is noise
 
     def test_latched(self):
         self.assertTrue(self.topics["/tf_static"]["latched"])

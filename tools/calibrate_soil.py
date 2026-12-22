@@ -57,7 +57,7 @@ def main():
         value = json.loads(message.data)
         latest.update(value)
         samples.append(value)
-    node.create_subscription(String, "/greenhouse/physics", receive, qos_profile_sensor_data)
+    node.create_subscription(String, ("/" + runtime["namespace"] if runtime["namespace"] else "") + "/greenhouse/physics", receive, qos_profile_sensor_data)
     command = node.create_publisher(TwistStamped, runtime["cmd_vel"], 10)
     def publish(v=0.0, w=0.0):
         message = TwistStamped()
